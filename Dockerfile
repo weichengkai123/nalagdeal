@@ -1,0 +1,9 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+COPY app.py ./app.py
+COPY frontend ./frontend
+
+ENV PORT=7860
+EXPOSE 7860
+CMD ["python", "app.py"]

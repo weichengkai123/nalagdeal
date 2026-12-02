@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#090c0e" />
+    <meta name="description" content="A refined market terminal for exploring stock quotes." />
+    <title>NOVA — Market Terminal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="app-frame">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="NOVA home">
+          <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 23.5 15.8 7 25 24M10.1 18.2h11.8" /></svg></span>
+          <span class="brand-name">NOVA<span class="brand-dot">.</span></span>
+          <span class="brand-divider"></span>
+          <span class="brand-caption">MARKET TERMINAL</span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a class="nav-link selected" href="#overview">Overview</a>
+          <a class="nav-link" href="#watchlist">Watchlist</a>
+          <a class="nav-link" href="#insights">Insights</a>
+        </nav>
+        <div class="topbar-right">
+          <span class="market-open"><i></i> MARKETS OPEN</span>
+          <span class="avatar">A</span>
+        </div>
+      </header>
+
+      <main id="overview">
+        <section class="welcome-row">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> WEDNESDAY, DECEMBER 02, 2026 <span class="eyebrow-spacer"></span> NEW YORK · 10:42 AM</div>
+            <h1>See the market <span>clearly.</span></h1>
+            <p class="welcome-subtitle">Your signal in a world of noise.</p>
+          </div>
+          <form class="search-form" id="search-form" role="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.2 4.2"/></svg>
+            <label class="sr-only" for="ticker-input">Search a stock ticker</label>
+            <input id="ticker-input" name="symbol" autocomplete="off" spellcheck="false" maxlength="12" placeholder="Search ticker..." value="AAPL" />
+            <kbd>↵</kbd>
+            <button type="submit" aria-label="Search ticker"><span>Explore</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10 5l5 5-5 5"/></svg></button>
+          </form>
+        </section>
+
+        <section class="index-ribbon" aria-label="Market indices" id="market-indices">
+          <div class="ribbon-label"><span class="live-pulse"></span> MARKET PULSE</div>
+          <div class="ribbon-items" id="market-list"><div class="ribbon-loading">Connecting to market feed…</div></div>
+          <div class="ribbon-meta"><span class="tiny-live"></span> LIVE SNAPSHOT</div>
+        </section>
+
+        <div class="content-grid">
+          <section class="main-column">
+            <article class="quote-card panel" aria-live="polite">
+              <div class="quote-topline">
+                <div class="company-id">
+                  <div class="company-logo" id="company-logo">A</div>
+                  <div><div class="company-title"><h2 id="company-name">Apple Inc.</h2><span class="verified" title="Verified symbol">✓</span></div><div class="company-meta"><span id="company-symbol">NASDAQ: AAPL</span><span class="meta-bullet">·</span><span id="company-sector">Technology</span></div></div>
+                </div>
+                <div class="quote-tools"><span class="quote-source"><span class="source-dot"></span> MOCK DATA</span><button class="icon-button" id="copy-symbol" aria-label="Copy ticker" title="Copy ticker"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="9" height="10" rx="2"/><path d="M12.5 7V5.5A1.5 1.5 0 0 0 11 4H5.5A1.5 1.5 0 0 0 4 5.5V12a1.5 1.5 0 0 0 1.5 1.5H7"/></svg></button><button class="icon-button" id="refresh-quote" aria-label="Refresh quote" title="Refresh quote"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 8a6 6 0 0 0-10.2-2L4 8"/><path d="M4 4v4h4M4 12a6 6 0 0 0 10.2 2L16 12"/><path d="M16 16v-4h-4"/></svg></button></div>
+              </div>
+              <div class="price-row"><div><div class="price-line"><span class="currency">$</span><span class="price" id="price-value">237.49</span></div><div class="price-change positive" id="price-change"><span class="change-arrow">↗</span><span id="change-value">$1.82 (0.77%)</span><span class="today-label">today</span></div></div><div class="session-tag"><span class="session-pulse"></span> REGULAR SESSION</div></div>
+
+              <div class="chart-wrap">
+                <div class="chart-head"><div class="chart-title">PRICE PERFORMANCE <span>·</span> <strong id="chart-period-label">1D</strong></div><div class="range-switch" role="tablist" aria-label="Chart time range"><button class="range-button active" data-range="1D" role="tab" aria-selected="true">1D</button><button class="range-button" data-range="1W" role="tab" aria-selected="false">1W</button><button class="range-button" data-range="1M" role="tab" aria-selected="false">1M</button><button class="range-button" data-range="1Y" role="tab" aria-selected="false">1Y</button></div></div>
+                <div class="chart" id="price-chart" role="img" aria-label="Stock price performance chart"></div>
+                <div class="chart-axis"><span>09:30 AM</span><span>11:00 AM</span><span>12:30 PM</span><span>02:00 PM</span><span>04:00 PM</span></div>
+              </div>
+
+              <div class="stats-row">
+                <div class="stat-item"><span>MARKET CAP</span><strong id="market-cap">$3.58T</strong></div>
+                <div class="stat-item"><span>VOLUME</span><strong id="volume">48.26M</strong></div>
+                <div class="stat-item"><span>AVG. VOLUME</span><strong id="avg-volume">53.14M</strong></div>
+                <div class="stat-item"><span>DAY RANGE</span><strong id="day-range">$233.69 – $242.48</strong></div>
+              </div>
+            </article>
+
+            <section class="below-grid" id="insights">
+              <article class="insight-card panel">
+                <div class="section-heading"><div><span class="section-kicker">THE BIG PICTURE</span><h3>Market mood</h3></div><span class="mood-badge"><span></span> Constructive</span></div>
+                <p class="insight-copy">Technology is leading this morning as investors weigh fresh earnings signals against a steady rate outlook.</p>
+                <div class="sentiment-bar"><span></span></div><div class="sentiment-labels"><span>CAUTIOUS</span><span>NEUTRAL</span><span class="active">OPTIMISTIC</span></div>
+              </article>
+              <article class="insight-card event-card panel">
+                <div class="section-heading"><div><span class="section-kicker">UP NEXT</span><h3>Today’s calendar</h3></div><span class="calendar-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="5" width="14" height="12" rx="2"/><path d="M6.5 3v4M13.5 3v4M3 9h14"/></svg></span></div>
+                <div class="event-row"><span class="event-time">02:00 PM</span><span class="event-dot"></span><div><strong>FOMC meeting minutes</strong><span>Federal Reserve · United States</span></div><span class="event-tag">HIGH</span></div>
+              </article>
+            </section>
+          </section>
+
+          <aside class="side-column">
+            <section class="watch-card panel" id="watchlist">
+              <div class="section-heading"><div><span class="section-kicker">YOUR RADAR</span><h3>Watchlist</h3></div><button class="text-action" id="add-current">+ Track <span id="track-symbol">AAPL</span></button></div>
+              <div class="watch-items" id="watch-items"></div>
+              <button class="view-all" id="view-all">VIEW ALL WATCHLIST <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M9 4l5 5-5 5"/></svg></button>
+            </section>
+
+            <section class="quick-card panel">
+              <div class="section-heading"><div><span class="section-kicker">FAST ACCESS</span><h3>Popular tickers</h3></div><svg class="spark-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 15 5-5 4 3 7-8"/><path d="M15 5h5v5"/></svg></div>
+              <div class="popular-list"><button class="popular-chip" data-symbol="NVDA"><span class="chip-icon nvidia">N</span><span>NVDA</span><span class="chip-trend up">+2.6%</span></button><button class="popular-chip" data-symbol="TSLA"><span class="chip-icon tesla">T</span><span>TSLA</span><span class="chip-trend up">+1.8%</span></button><button class="popular-chip" data-symbol="MSFT"><span class="chip-icon microsoft">M</span><span>MSFT</span><span class="chip-trend down">−0.4%</span></button><button class="popular-chip" data-symbol="AMZN"><span class="chip-icon amazon">a</span><span>AMZN</span><span class="chip-trend up">+0.9%</span></button></div>
+            </section>
+
+            <div class="quote-footer"><span class="footer-orb"></span><span>Built for a clearer view.</span><span class="footer-version">NOVA / 01</span></div>
+          </aside>
+        </div>
+        <footer class="disclaimer"><span>◈</span> Prices and market information shown are mock data for demonstration purposes only.<span class="disclaimer-right">NOVA TERMINAL <i>·</i> 2026</span></footer>
+      </main>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </body>
+</html>
