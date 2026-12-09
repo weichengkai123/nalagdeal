@@ -1,0 +1,45 @@
+\documentclass[UTF8,a4paper,10pt]{ctexart}
+
+\usepackage[left=1.7cm,right=1.7cm,top=1.55cm,bottom=1.55cm]{geometry}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{titlesec}
+\usepackage{enumitem}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=blue,
+  pdftitle={基于 Vibe Coding 的股票行情 Web 项目},
+  pdfauthor={课程作业}
+}
+\urlstyle{same}
+\Urlmuskip=0mu plus 2mu
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2pt}
+\linespread{1.04}
+\titleformat{\section}{\bfseries\zihao{4}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{7pt}{3pt}
+
+\title{\vspace{-1.2em}\heiti\zihao{2} 基于 Vibe Coding 的股票行情 Web 项目}
+\author{课程作业项目报告}
+\date{2026年12月}
+
+\begin{document}
+\maketitle
+\vspace{-2.0em}
+\noindent\textbf{关键词：}Vibe Coding；前后端分离；股票行情；Mock 数据；Web 部署
+
+\section{引言}
+本项目面向“输入股票代码并查看行情”的作业目标，采用 Vibe Coding 方式快速构建并部署一套可访问的 Web 应用。项目重点验证浏览器界面、后端接口与数据展示之间的完整通信链路。为避免依赖外部行情服务，当前使用可重复生成的模拟数据，界面明确标注数据为 Mock，仅用于功能演示，不构成投资建议。
+
+\section{方法}
+系统采用轻量前后端分层：前端由原生 HTML、CSS 与 JavaScript 构成，提供暗色金融终端界面、代码搜索、关注列表及价格走势图；后端使用 Python 标准库中的 HTTP 服务处理请求并托管静态资源。前端通过同源 Fetch 请求调用 \texttt{/api/quote?symbol=代码} 获取名称、价格、涨跌幅、区间指标及 48 个历史模拟点，并绘制 SVG 走势图；\texttt{/api/market} 返回三个模拟指数，\texttt{/api/health} 提供健康检查。股票代码经格式校验后生成稳定的示例行情，部署配置由 Render Blueprint 提供。
+
+\section{实验}
+在本地启动服务后，对健康检查、指数接口及 NVDA 报价接口进行冒烟验证：健康接口返回成功，报价响应包含 \texttt{mock=true}、价格 \$141.23 和 48 个序列点，指数接口返回 3 项数据。前端代码以响应字段更新行情卡片和图表，形成“输入代码—请求接口—返回 JSON—渲染页面”的链路。项目已部署至 Render，访问入口为 \url{https://nova-market-terminal.onrender.com}；代码仓库为 \url{https://github.com/weichengkai123/nalagdeal}。免费实例休眠后的首次访问可能需要等待唤醒。
+
+\section{结论}
+项目完成了从股票代码输入、后端接收与模拟数据返回，到前端行情展示的可运行闭环，并提供公开仓库与在线访问入口。该实现满足快速原型与课程演示需求；后续可接入真实行情 API、增加缓存和异常提示，并补充跨市场代码及时间区间的数据支持。
+
+\end{document}
