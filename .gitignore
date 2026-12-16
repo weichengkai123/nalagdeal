@@ -5,3 +5,5 @@ data/
 venv/
 .env
 .DS_Store
+output/*.zip
+tmp/

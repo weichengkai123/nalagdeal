@@ -1,59 +1,131 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#090c0e" />
-    <meta name="description" content="按 A 股代码或关键词查询真实财经新闻和上市公司公告。" />
-    <title>NOVA — A 股场外信息</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/styles.css" />
-    <script src="/app.js" defer></script>
-  </head>
-  <body>
-    <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-    <div class="app-frame">
-      <header class="topbar">
-        <a class="brand" href="/" aria-label="NOVA 首页"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 23.5 15.8 7 25 24M10.1 18.2h11.8" /></svg></span><span class="brand-name">NOVA<span class="brand-dot">.</span></span><span class="brand-divider"></span><span class="brand-caption">MARKET TERMINAL</span></a>
-        <nav class="main-nav" aria-label="主导航"><a class="nav-link selected" href="#overview">行情</a><a class="nav-link" href="#watchlist">自选</a><a class="nav-link" href="#news">场外信息</a></nav>
-        <div class="topbar-right"><span class="market-open"><i></i> A 股资讯</span><span class="avatar">N</span></div>
-      </header>
-      <main id="overview">
-        <section class="welcome-row">
-          <div><div class="eyebrow"><span class="eyebrow-line"></span><span id="today-date">A-SHARE INFORMATION</span></div><h1>看见行情之外的<span>信号。</span></h1><p class="welcome-subtitle">公司公告、财经新闻，一次搜索，汇聚成你关注的信息。</p></div>
-          <form class="search-form" id="search-form" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.2 4.2"/></svg><label class="sr-only" for="ticker-input">股票代码或关键词</label><input id="ticker-input" name="symbol" autocomplete="off" spellcheck="false" maxlength="64" placeholder="600519 / 贵州茅台 / 人工智能" value="600519" /><button type="submit"><span>查询</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10 5l5 5-5 5"/></svg></button></form>
-        </section>
-        <section class="index-ribbon" aria-label="指数演示数据"><div class="ribbon-label">指数 · 模拟数据</div><div class="ribbon-items" id="market-list"><div class="ribbon-loading">载入演示指数…</div></div><div class="ribbon-meta">MOCK SNAPSHOT</div></section>
-        <div class="content-grid">
-          <section class="main-column">
-            <article class="quote-card panel" id="quote-card" aria-live="polite">
-              <div class="quote-topline"><div class="company-id"><div class="company-logo" id="company-logo">茅</div><div><div class="company-title"><h2 id="company-name">贵州茅台</h2></div><div class="company-meta"><span id="company-symbol">SSE: 600519</span><span class="meta-bullet">·</span><span id="company-sector">白酒</span></div></div></div><div class="quote-tools"><span class="quote-source"><span class="source-dot"></span> 行情演示</span><button class="icon-button" id="copy-symbol" aria-label="复制代码" title="复制代码">⧉</button><button class="icon-button" id="refresh-quote" aria-label="刷新行情" title="刷新行情">↻</button></div></div>
-              <div class="price-row"><div><div class="price-line"><span class="currency" id="currency-symbol">¥</span><span class="price" id="price-value">—</span></div><div class="price-change positive" id="price-change"><span class="change-arrow">↗</span><span id="change-value">等待载入</span><span class="today-label">模拟变动</span></div></div><div class="session-tag">MOCK DATA · 非实时行情</div></div>
-              <div class="chart-wrap"><div class="chart-head"><div class="chart-title">模拟走势 <span>·</span><strong id="chart-period-label">1D</strong></div><div class="range-switch" role="tablist" aria-label="演示走势图时间范围"><button class="range-button active" data-range="1D" role="tab" aria-selected="true">1D</button><button class="range-button" data-range="1W" role="tab" aria-selected="false">1W</button><button class="range-button" data-range="1M" role="tab" aria-selected="false">1M</button><button class="range-button" data-range="1Y" role="tab" aria-selected="false">1Y</button></div></div><div class="chart" id="price-chart" role="img" aria-label="模拟股价走势图"></div><div class="chart-axis"><span>09:30</span><span>10:30</span><span>11:30</span><span>14:00</span><span>15:00</span></div></div>
-              <div class="stats-row"><div class="stat-item"><span>模拟市值</span><strong id="market-cap">—</strong></div><div class="stat-item"><span>模拟成交量</span><strong id="volume">—</strong></div><div class="stat-item"><span>模拟平均成交量</span><strong id="avg-volume">—</strong></div><div class="stat-item"><span>模拟日内区间</span><strong id="day-range">—</strong></div></div>
-            </article>
-            <section class="news-panel panel" id="news" aria-labelledby="news-heading">
-              <div class="section-heading news-heading"><div><span class="section-kicker">BEYOND THE PRICE</span><h2 id="news-heading">场外信息 <span id="news-query">600519</span></h2></div><button class="text-action" id="refresh-news">刷新资讯 ↻</button></div>
-              <p class="news-description">真实财经新闻与上市公司公告。点击标题，查看原文。</p>
-              <div class="news-controls"><label>类型 <select id="news-kind"><option value="all">全部信息</option><option value="news">财经新闻</option><option value="announcement">公司公告</option></select></label><label>排序 <select id="news-sort"><option value="latest">最新发布</option><option value="relevance">相关性优先</option></select></label><span id="news-count"></span></div>
-              <div class="news-status" role="status"><span class="news-live-dot"></span><span id="news-status-text">正在连接资讯源…</span></div>
-              <div id="news-providers" class="news-providers"></div>
-              <div class="news-list" id="news-list" aria-busy="true"><div class="news-loading"><span class="loading-spinner"></span> 正在获取场外信息…</div></div>
-              <div class="news-footnote" id="news-updated">公告展示标题及分类，新闻展示来源提供的摘要。</div>
-            </section>
-          </section>
-          <aside class="side-column">
-            <section class="watch-card panel" id="watchlist"><div class="section-heading"><div><span class="section-kicker">YOUR RADAR · 模拟行情</span><h3>我的自选</h3></div><button class="text-action" id="add-current">+ <span id="track-symbol">600519</span></button></div><div class="watch-items" id="watch-items"></div><button class="view-all" id="view-all">查看自选数量 <span>→</span></button></section>
-            <section class="quick-card panel"><div class="section-heading"><div><span class="section-kicker">EXPLORE TOPICS</span><h3>试试这些搜索</h3></div></div><div class="popular-list"><button class="popular-chip" data-symbol="600519"><span class="chip-icon">茅</span><span>600519</span><span class="chip-trend">贵州茅台</span></button><button class="popular-chip" data-symbol="300750"><span class="chip-icon nvidia">宁</span><span>300750</span><span class="chip-trend">宁德时代</span></button><button class="popular-chip" data-symbol="人工智能"><span class="chip-icon microsoft">AI</span><span>人工智能</span><span class="chip-trend">主题资讯</span></button><button class="popular-chip" data-symbol="新能源汽车"><span class="chip-icon amazon">电</span><span>新能源汽车</span><span class="chip-trend">行业资讯</span></button></div></section>
-            <section class="quick-card panel source-guide"><span class="section-kicker">SOURCES &amp; STORAGE</span><h3>信息从哪里来</h3><p>东方财富 · 财经新闻、公司公告<br />新浪财经 · 近期滚动资讯</p><p>清洗后的新闻摘要与公告标题自动保存，重复内容只入库一次，断网时可查看已保存的结果。</p><p>默认缓存 5 分钟。筛选与排序在已采集的信息内进行。</p></section>
-            <div class="quote-footer"><span class="footer-orb"></span><span>让每条信息有据可查。</span><span class="footer-version">NOVA / 02</span></div>
-          </aside>
-        </div>
-        <footer class="disclaimer"><span>◈</span> 行情与图表为模拟数据；场外信息为公开来源的新闻摘要和公告标题，以原文为准。<span class="disclaimer-right">NOVA TERMINAL <i>·</i> 2026</span></footer>
-      </main>
-      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1019">
+  <meta name="description" content="NOVA A 股行情终端，查看分时、K 线、成交量与技术指标，对比沪深 300，检索公司新闻和公告。">
+  <title>NOVA · A 股行情终端</title>
+  <link rel="icon" href="/nova.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/vendor/echarts.min.js" defer></script>
+  <script src="/charts.js" defer></script>
+  <script src="/news.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.6 3 6.1 6.7 1-4.85 4.7L18 21l-6-3.1L6 21l1.15-6.6-4.85-4.7 6.7-1z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.65M20 4v7h-7"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v12h1"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="m2 15 6-6 5 5 8-9m-6 0h6v6M3 20h18"/></symbol>
+    <symbol id="i-flash" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-13h-8z"/></symbol>
+    <symbol id="i-news" viewBox="0 0 24 24"><path d="M5 19V4h16v15a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9h3M9 9h8m-8 4h8m-8 4h4"/></symbol>
+  </svg>
+  <header>
+    <div class="container topbar">
+      <a class="brand" href="/" aria-label="NOVA 首页"><img src="/nova.svg" width="34" height="34" alt="">NOVA</a>
+      <nav aria-label="主导航">
+        <a class="selected" href="#overview">行情中心</a><a href="#watchlist">自选股</a><a href="#news">场外资讯</a>
+      </nav>
+      <form id="search-form" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.7" cy="10.7" r="7.2"/><path d="m16 16 5 5"/></svg>
+        <input aria-label="股票代码、公司名或资讯关键词" type="search" id="ticker-input" name="symbol" autocomplete="off" spellcheck="false" maxlength="64" placeholder="股票代码 / 公司名 / 资讯关键词">
+        <button type="submit">查询</button>
+      </form>
+      <div class="clock"><span>北京时间</span><time id="clock"></time></div>
     </div>
-  </body>
+  </header>
+  <main class="container" id="overview">
+    <section class="indices panel" id="market-list" aria-label="大盘指数及近 24 个交易日走势">
+      <span class="muted">正在读取大盘指数…</span>
+    </section>
+    <div class="layout">
+      <article id="quote-card" class="panel">
+        <div class="quote-heading">
+          <div class="company">
+            <h1 id="company-name">加载行情中</h1><span id="exchange"></span>
+            <button class="copy" id="copy-symbol" title="复制股票代码"><span id="company-symbol"></span><svg><use href="#i-copy"/></svg></button>
+          </div>
+          <div class="tools">
+            <button class="watch-toggle" id="add-current" disabled><svg><use href="#i-star"/></svg><span>加入自选</span></button>
+            <button class="icon" id="refresh-quote" title="重新获取行情" aria-label="刷新行情"><svg><use href="#i-refresh"/></svg></button>
+          </div>
+        </div>
+        <div id="quote-meta" class="muted" role="status"></div>
+        <div class="snapshot" id="snapshot">
+          <div id="price-box"><strong id="price-value">—</strong><div><span id="change-value"></span> <span id="change-percent"></span><b id="limit"></b></div></div>
+          <dl>
+            <div><dt>今开</dt><dd id="open">—</dd></div><div><dt>最高</dt><dd id="high">—</dd></div>
+            <div><dt>成交量</dt><dd id="volume">—</dd></div><div><dt>昨收</dt><dd id="previous">—</dd></div>
+            <div><dt>最低</dt><dd id="low">—</dd></div><div><dt>成交额</dt><dd id="amount">—</dd></div>
+          </dl>
+        </div>
+        <div class="chart-toolbar">
+          <div class="periods" role="group" aria-label="行情周期">
+            <button data-period="time">分时</button><button data-period="day" aria-pressed="true">日 K</button>
+            <button data-period="1m">1分</button><button data-period="5m">5分</button>
+            <button data-period="15m">15分</button><button data-period="30m">30分</button><button data-period="60m">60分</button>
+          </div>
+          <div class="indicators" role="group" aria-label="显示指标">
+            <button data-toggle="ma" aria-pressed="true" title="5、10、20 周期移动平均线">MA</button>
+            <button data-toggle="boll" aria-pressed="false" title="20 周期布林带，上下轨为中轨加减 2 倍总体标准差">BOLL</button>
+            <button data-toggle="macd" aria-pressed="true" title="指数平滑异同移动平均线（12、26、9）">MACD</button>
+            <button class="icon" id="expand" aria-label="放大图表" title="放大图表"><svg><use href="#i-expand"/></svg></button>
+          </div>
+        </div>
+        <div class="plot">
+          <div id="price-chart" role="img" aria-label="价格、成交量与技术指标联动图"></div>
+          <div class="legend" id="price-legend"></div><div class="legend" id="volume-legend"></div><div class="legend" id="macd-legend"></div>
+          <div id="chart-status" role="status">正在获取行情…</div>
+        </div>
+        <div class="plot-foot">
+          <span id="chart-caption"></span>
+          <div><button id="auto" aria-pressed="true" title="页面可见时每 60 秒刷新行情"><i></i>自动刷新</button><button id="reset-zoom">重置缩放</button></div>
+        </div>
+      </article>
+      <aside>
+        <section class="panel" id="watchlist">
+          <div class="heading"><h2><svg><use href="#i-star"/></svg>我的自选 <small id="watch-count"></small></h2><button id="edit-watch">管理</button></div>
+          <div class="watch-row watch-labels"><span>名称 / 代码</span><span>最新价</span><span>涨跌幅</span></div>
+          <div id="watch-items"></div>
+        </section>
+        <section class="panel" id="benchmark">
+          <div class="heading"><h2><svg><use href="#i-trend"/></svg>大盘对比</h2>
+            <select id="compare-days" aria-label="对比交易日数"><option value="20">近 20 日</option><option value="60" selected>近 60 日</option><option value="120">近 120 日</option></select>
+          </div>
+          <div id="compare-values"></div>
+          <div id="compare-chart" role="img" aria-label="个股与沪深 300 区间涨跌幅对比"></div>
+          <div id="compare-status" class="muted"></div>
+        </section>
+        <section class="panel" id="signals">
+          <div class="heading"><h2><svg><use href="#i-flash"/></svg>异常放量</h2><span id="signal-period" class="muted"></span></div>
+          <p class="muted">成交量 ≥ 前 5 根均量的 2 倍，点击定位</p>
+          <div id="signal-list"></div>
+        </section>
+        <section class="panel topics">
+          <h2>资讯主题</h2>
+          <button data-topic="人工智能">人工智能</button><button data-topic="新能源汽车">新能源汽车</button><button data-topic="半导体">半导体</button>
+        </section>
+      </aside>
+      <section class="panel" id="flow" aria-labelledby="flow-heading">
+        <div class="heading"><h2 id="flow-heading"><svg><use href="#i-trend"/></svg>主力资金流向</h2><span id="flow-status" class="muted" role="status"></span></div>
+        <div id="flow-values"></div>
+        <div id="flow-chart" role="img" aria-label="最近 20 个交易日主力资金净流入，单位万元"></div>
+      </section>
+      <section class="panel" id="news" aria-labelledby="news-heading">
+        <div class="heading"><h2 id="news-heading"><svg><use href="#i-news"/></svg>场外资讯 <span id="news-query"></span></h2><button id="refresh-news"><svg><use href="#i-refresh"/></svg> 刷新资讯</button></div>
+        <div class="news-controls">
+          <label>类型 <select id="news-kind"><option value="all">全部信息</option><option value="news">财经新闻</option><option value="announcement">公司公告</option></select></label>
+          <label>排序 <select id="news-sort"><option value="latest">最新发布</option><option value="relevance">相关性优先</option></select></label><span id="news-count"></span>
+        </div>
+        <div class="news-status" role="status"><span id="news-status-text">正在连接资讯源…</span><span id="news-providers"></span></div>
+        <div id="news-list" aria-busy="true"></div><div class="news-footnote" id="news-updated"></div>
+      </section>
+    </div>
+    <footer>行情来自东方财富、腾讯证券，可能存在延迟。价格未复权，盘中最后一根 K 线尚未结束。仅供课程学习。<span>NOVA &nbsp; / &nbsp; A 股行情终端</span></footer>
+  </main>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
 </html>
