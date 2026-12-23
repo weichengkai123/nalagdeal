@@ -317,6 +317,7 @@ function showSearch(value, symbol, scroll) {
   history.replaceState(null, "", "#" + encodeURIComponent(state.query));
   if (symbol) {
     state.current = symbol;
+    loadResearch(symbol);
     selectNav("#overview");
     loadQuote({reset: true});
     loadCompare(true);
@@ -400,5 +401,6 @@ if (!aliases.has(initialQuery) && !/^(?:(?:sh|sz|bj))?\d{6}(?:\.(?:sh|sz|bj))?$/
   loadQuote({reset: true});
   loadCompare(true);
   loadFlow(true);
+  loadResearch(state.current);
 }
 search(initialQuery, false);

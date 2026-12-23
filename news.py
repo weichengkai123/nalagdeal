@@ -252,13 +252,13 @@ def save_news(query: str, records: list[dict]) -> int:
     return inserted
 
 
-def get_news(query: str, limit: int = 20, kind: str = "all", sort: str = "latest", refresh: bool = False) -> dict:
+def get_news(query: str, limit: int = 20, kind: str = "all", sort: str = "latest", refresh: bool = False, company_name: str = "") -> dict:
     query = normalize_query(query)
     if kind not in {"all", "news", "announcement"} or sort not in {"latest", "relevance"}:
         raise ValueError("不支持的资讯类型或排序方式。")
     if not 1 <= limit <= 50:
         raise ValueError("limit 必须在 1–50 之间。")
-    key = query.casefold()
+    key = query.casefold() if not company_name or company_name == ALIASES.get(query) else query.casefold() + "|" + company_name
     inserted = 0
     with QUERY_LOCKS[int(hashlib.sha256(key.encode()).hexdigest(), 16) % len(QUERY_LOCKS)]:
         with database() as db:
@@ -271,7 +271,7 @@ def get_news(query: str, limit: int = 20, kind: str = "all", sort: str = "latest
         cached = bool(run and not refresh and age < ttl)
         if not cached:
             symbol = stock_code(query)
-            search_term = ALIASES.get(symbol, query)
+            search_term = company_name or ALIASES.get(symbol, query)
             jobs = [("东方财富资讯", fetch_search, search_term), ("新浪财经", fetch_sina, search_term)]
             if symbol:
                 jobs.append(("东方财富公告", fetch_announcements, symbol))
@@ -292,7 +292,7 @@ def get_news(query: str, limit: int = 20, kind: str = "all", sort: str = "latest
                     except (OSError, ValueError, KeyError, TypeError) as exc:
                         message = f"HTTP {exc.code}" if isinstance(exc, HTTPError) else "连接失败或响应格式变化"
                         providers.append({"name": name, "ok": False, "count": 0, "error": message})
-            inserted = save_news(query, records)
+            inserted = save_news(key, records)
             attempted = now_iso()
             last_success = attempted if any(p["ok"] for p in providers) else (run["last_success_at"] if run else None)
             with database() as db:

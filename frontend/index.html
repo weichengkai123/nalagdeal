@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="/styles.css">
   <script src="/vendor/echarts.min.js" defer></script>
   <script src="/charts.js" defer></script>
+  <script src="/research.js" defer></script>
   <script src="/news.js" defer></script>
   <script src="/app.js" defer></script>
 </head>
@@ -113,6 +114,14 @@
         <div class="heading"><h2 id="flow-heading"><svg><use href="#i-trend"/></svg>主力资金流向</h2><span id="flow-status" class="muted" role="status"></span></div>
         <div id="flow-values"></div>
         <div id="flow-chart" role="img" aria-label="最近 20 个交易日主力资金净流入，单位万元"></div>
+      </section>
+      <section class="panel" id="research" style="grid-column:1;padding:20px;min-width:0">
+        <div class="heading"><h2>个股综合研判</h2><button id="research-refresh">生成报告</button></div>
+        <p id="research-report" role="status"></p>
+        <p class="muted">图谱按北京时间连接新闻、文本倾向与随后完整交易日。盘前新闻观察当日，盘中、盘后及仅有日期的公告顺延。连线表示待验证的因果假设，同日多条事件可能共同影响价格。</p>
+        <select id="event-select" aria-label="选择新闻事件" hidden></select>
+        <div id="event-graph" hidden style="height:240px"></div>
+        <div id="event-detail"></div>
       </section>
       <section class="panel" id="news" aria-labelledby="news-heading">
         <div class="heading"><h2 id="news-heading"><svg><use href="#i-news"/></svg>场外资讯 <span id="news-query"></span></h2><button id="refresh-news"><svg><use href="#i-refresh"/></svg> 刷新资讯</button></div>

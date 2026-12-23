@@ -72,3 +72,9 @@ $q.bars | Select-Object -Last 3 | Format-Table time, open, high, low, close, vol
 - `data/market.sqlite3` 和 `data/news.sqlite3` 由程序自动创建。可用环境变量 `MARKET_DB_PATH`、`NEWS_DB_PATH`、`MARKET_FETCH_TIMEOUT`、`NEWS_FETCH_TIMEOUT`、`MARKET_CACHE_SECONDS`、`NEWS_CACHE_SECONDS` 调整路径、请求超时和缓存秒数。
 - `Dockerfile` 默认使用 7860 端口，支持 Hugging Face Docker Spaces。`render.yaml` 保留 Render Blueprint 配置。云端需能访问相应公开接口，临时磁盘重建后需重新联网拉取数据。部署前请检查数据源使用条件。
 - 根目录原有的一页纸报告、TeX 源码和视频记录的是早期版本。新版说明见 `output/pdf/` 下的行情实验报告。
+
+## 个股综合研判
+
+查询股票后，在“个股综合研判”选择资讯即可查看事件原文、词典命中、极性得分和价量图谱。对应接口为 `/api/research?symbol=600519`。后端分析最近检索到的最多 50 条资讯，以命中类别的正负方向均值计算每条得分，再将已识别事件的平均分乘以 100 得到情绪指数。词典未覆盖的事件单独标记。
+
+开盘前有确切时间的新闻观察当日完整日线，其余观察下一根完整交易日线。未到观察日的文本保留为待观察。报告按交易日去重统计异动。3% 价格变化和 2 倍成交量是本项目的观察阈值。图谱支持回溯时间顺序，无法单凭这些数据认定因果关系。

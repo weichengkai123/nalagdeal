@@ -9,6 +9,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
+import research
 import market
 import news
 
@@ -49,7 +50,7 @@ class AppHandler(BaseHTTPRequestHandler):
                             "market_sources": ["东方财富", "腾讯证券"], "periods": list(market.PERIODS),
                             "news_source": "东方财富新闻与公告 + 新浪财经", "storage": "sqlite"})
             return
-        if parsed.path in {"/api/market", "/api/quote", "/api/compare", "/api/flow", "/api/resolve"}:
+        if parsed.path in {"/api/market", "/api/quote", "/api/compare", "/api/flow", "/api/resolve", "/api/research"}:
             params = parse_qs(parsed.query)
             symbol = params.get("symbol", [""])[0].strip()
             refresh = params.get("refresh", ["0"])[0] == "1"
@@ -57,6 +58,8 @@ class AppHandler(BaseHTTPRequestHandler):
                 if parsed.path == "/api/market":
                     symbols = [s for s in params.get("symbols", [""])[0].split(",") if s]
                     payload = market.market_overview(symbols, refresh)
+                elif parsed.path == "/api/research":
+                    payload = research.research(symbol)
                 elif parsed.path == "/api/resolve":
                     name = news.normalize_query(params.get("q", [""])[0])
                     payload = {"symbol": news.stock_code(name) or market.resolve_name(name)}
